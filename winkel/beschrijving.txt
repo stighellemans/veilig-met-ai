@@ -9,4 +9,4 @@ Met de Namenlijst kun je meerdere personen in één keer opgeven. Standaard geld
 
 Bekijk de gevonden tekst en beelden. Je kunt zelf zwarte vakken tekenen en de bewerkte bestanden afzonderlijk of als ZIP downloaden. Wil je het resultaat in het oorspronkelijke concept plaatsen, kies dan na controle ‘Ja’ en ‘Invoegen’. Bijlagen kunnen bij die klik al worden geüpload. Met ‘Skip anonimisatie’ geef je de oorspronkelijke invoer door. Rechtstreeks in de chat getypte tekst gaat meteen naar de website.
 
-De koppeling ondersteunt de webversies van ChatGPT, Claude, Gemini, NotebookLM, Grok, Copilot, Perplexity, Le Chat en DeepSeek. Beschikbare invoermogelijkheden hangen af van de website en je account. Kijk de inhoud vóór het delen na op gemiste namen en herkenbare details.
+Beschikbare invoermogelijkheden hangen af van de website en je account. Kijk de inhoud vóór het delen na op gemiste namen en herkenbare details.
