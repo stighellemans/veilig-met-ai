@@ -1,0 +1,5 @@
+#vt-indicator{position:fixed;z-index:2147483640;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);box-sizing:border-box;display:grid;cursor:pointer;padding:0;place-items:center;width:34px;height:34px;box-shadow:0 1px 4px #152c4429;border-radius:50%;background:light-dark(#eef3f7,#2c353d);color:light-dark(#496780,#b6cedf);border:1px solid light-dark(#cbd7de,#4a5862)}
+#vt-indicator:hover{border-color:currentColor}
+#vt-indicator:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#vt-indicator svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#vt-message{position:fixed;z-index:10000;top:42px;left:50%;transform:translateX(-50%);max-width:min(90vw,420px);border:1px solid GrayText;background:Canvas;color:CanvasText;border-radius:8px;padding:10px 15px;font:14px/1.45 system-ui}

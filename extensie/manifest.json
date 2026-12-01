@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "Veilig met AI",
+  "version": "2.3.0",
+  "description": "Anonimiseer documenten en tekst lokaal vóór je ze deelt met AI. Open broncode: github.com/stighellemans/veilig-met-ai",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "route.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*",
+        "https://grok.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://copilot.com/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "diensten.js",
+        "chat.js"
+      ],
+      "css": [
+        "chat.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*",
+        "https://grok.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://copilot.com/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "kiezer.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'none'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  },
+  "minimum_chrome_version": "148",
+  "message_serialization": "structured_clone",
+  "action": {
+    "default_title": "Veilig met AI · werkruimte openen",
+    "default_icon": {
+      "16": "schild-16.png",
+      "32": "schild-32.png",
+      "48": "schild-48.png",
+      "128": "schild-128.png"
+    }
+  },
+  "icons": {
+    "16": "schild-16.png",
+    "32": "schild-32.png",
+    "48": "schild-48.png",
+    "128": "schild-128.png"
+  },
+  "homepage_url": "https://github.com/stighellemans/veilig-met-ai"
+}

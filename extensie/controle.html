@@ -1,0 +1,63 @@
+<!doctype html><html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Veilig met AI · werkruimte</title><link rel="icon" type="image/png" sizes="32x32" href="schild-32.png"><link rel="stylesheet" href="controle.css"></head><body>
+<header class="top"><div class="bar"><div class="brand"><span class="shieldIcon" aria-hidden="true"></span>Veilig met AI</div><nav class="headerLinks" aria-label="Feedback en ontwikkeling"><a href="mailto:stighelemans@gmail.com">Feedback</a><a href="https://github.com/stighellemans/veilig-met-ai" target="_blank" rel="noopener noreferrer" title="Bekijk op GitHub" aria-label="Bouw verder voor je organisatie op GitHub">Bouw verder voor je organisatie <span aria-hidden="true">↗</span></a></nav><button id="reset" class="ghost small">Werkruimte leegmaken</button></div></header>
+<main><section class="hero"><h1>Anonimiseer persoonsgegevens</h1></section>
+<div class="work"><section class="card"><h2>Documenten</h2><p class="note">PDF, Word (.docx), PowerPoint (.pptx), tekst (.txt) en afbeeldingen (PNG, JPEG, WebP, BMP, GIF, SVG).</p>
+<div id="drop" class="drop"><span class="shieldIcon" aria-hidden="true"></span><strong>Sleep bestanden naar dit venster</strong><div class="dropbuttons"><button id="pick">Bestanden kiezen</button><button id="paste" aria-describedby="pasteHint">Plakken</button></div><p id="pasteHint" class="pasteHint" role="status"></p><input id="files" type="file" accept=".pdf,.docx,.pptx,.txt,.png,.jpg,.jpeg,.webp,.bmp,.gif,.svg" multiple hidden></div>
+<div id="list" class="list"></div><button id="reviewBatch" type="button" class="textbutton" hidden>Beelden samen bekijken</button></section>
+<section class="card"><div class="settingsHeading"><h2>Gegevens om te verwijderen</h2>
+<button type="button" id="settingsToggle" aria-controls="privacySettings" aria-expanded="false" aria-label="Instellingen" title="Instellingen">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 3 .5-1h4l.5 2 1.5.9 2.1-.6 2 3.4-1.5 1.5v1.9l1.5 1.5-2 3.5-2.1-.6-1.5.9-.5 2h-4l-.5-2-1.5-.9-2.1.6-2-3.5 1.5-1.5V9.2L3.9 7.7l2-3.4 2.1.6 1.5-.9Z" transform="translate(0 1.7)"/><circle cx="12" cy="12" r="3"/></svg>
+</button></div>
+<div id="privacySettings" class="privacySettings" role="group" aria-label="Instellingen" hidden>
+<fieldset><legend>Automatisch herkennen</legend><div class="settingOptions">
+<label><input type="checkbox" data-detector="email" checked>E-mailadressen</label>
+<label><input type="checkbox" data-detector="phone" checked>Telefoonnummers</label>
+<label><input type="checkbox" data-detector="iban" checked>Belgische IBAN’s</label>
+<label><input type="checkbox" data-detector="rrn" checked>Rijksregisternummers</label>
+</div></fieldset>
+<fieldset><legend>Bestandsnamen</legend><div class="settingOptions single">
+<label><input type="checkbox" id="matchFilenames" checked>Zoek ingevulde gegevens in bestandsnamen</label>
+<label><input type="checkbox" id="neutralNames" checked>Gebruik neutrale namen bij downloaden en kopiëren</label>
+</div></fieldset>
+</div><div id="fields" class="grid"></div><div class="rosterRow"><button type="button" id="add" class="textbutton">+ Extra waarde</button><button type="button" id="rosterOpen" class="small" aria-haspopup="dialog" aria-controls="rosterDialog">Namenlijst<span id="rosterCount"></span></button></div><p id="rosterStatus" role="status"></p></section></div>
+<section class="actions" aria-label="Bestanden verwerken">
+<div class="local">Volledig lokaal op dit toestel</div>
+<div class="actionRow">
+<div class="actionButtons"><button id="download" disabled>Downloaden</button>
+<div id="aiTransfer" class="transferButtons" role="group" aria-label="Toevoegen aan de AI-tool" hidden>
+<button type="button" id="skip" title="Voeg de oorspronkelijke inhoud en bestandsnamen toe." disabled>Skip anonimisatie</button>
+<div id="reviewChoice" class="reviewChoice" role="radiogroup" aria-labelledby="reviewQuestion" aria-describedby="insertHint" hidden>
+<span id="reviewQuestion">Heb je de inhoud nagekeken op persoonsgegevens?</span>
+<div class="reviewAnswers">
+<label><input type="radio" name="reviewAnswer" id="reviewYes" value="ja" disabled><span>Ja</span></label>
+<label><input type="radio" name="reviewAnswer" id="reviewNo" value="nee" checked disabled><span>Nee</span></label>
+</div>
+</div>
+<button type="button" class="primary" id="insert" aria-describedby="reviewQuestion insertHint" disabled>Invoegen</button>
+</div>
+</div>
+<p id="insertHint" class="insertHint" role="status" aria-atomic="true"></p>
+<div id="status" role="status" class="status">Voeg een document toe om te beginnen.</div>
+<div id="notice" class="notice" role="alert"></div>
+</div>
+</section>
+</main>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later. Zie bron/ voor bronarchieven en licenties. -->
+
+<dialog id="rosterDialog" aria-labelledby="rosterTitle">
+<div class="rosterHeading"><h2 id="rosterTitle">Namenlijst</h2><output id="rosterTally" for="rosterNames"></output></div>
+<textarea id="rosterNames" aria-label="Namenlijst, één persoon per regel" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+<p id="rosterMessage" role="status"></p>
+<div class="rosterFooter">
+<label id="rosterPreference" class="rosterChoice" hidden><input type="checkbox" id="rosterRemember">Bewaar voor volgende keer</label>
+<div class="rosterButtons"><button type="button" id="rosterCancel">Annuleren</button><button type="button" id="rosterSave" class="primary">Toepassen</button></div>
+</div>
+</dialog>
+<dialog id="dialog" aria-labelledby="viewTitle">
+<div class="viewhead"><span class="shieldIcon" aria-hidden="true"></span><h2 id="viewTitle"></h2><button id="close" class="small">Sluiten</button></div>
+<div class="reviewTools"><p id="streamHelp"></p><div class="btns"><label class="zoomControl">Zoom <input id="streamZoom" type="range" min="100" max="250" value="100" step="25"><output id="zoomValue" for="streamZoom">100%</output></label><button class="small" id="fingerDraw" aria-pressed="false" hidden>Tekenen</button><button id="eraseBox" class="small" disabled>Vak verwijderen</button></div></div>
+<div id="scroller" class="scroller" tabindex="0" aria-label="Document doorlopend bekijken"><div id="stream"></div></div>
+<div id="reviewFooter" class="reviewFoot" hidden><span id="streamStatus" role="status"></span><button id="reviewApply" class="primary" disabled>Doorvoeren</button></div>
+</dialog>
+<noscript>Schakel JavaScript in om deze lokale tool te gebruiken.</noscript>
+<script src="engine/zip.js"></script><script src="engine/phone.js"></script><script src="engine/matching.js"></script><script src="engine/office.js"></script><script src="namenlijst.js"></script><script src="controle.js"></script><script src="invoegen.js"></script></body></html>

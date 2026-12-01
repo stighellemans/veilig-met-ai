@@ -1,0 +1,17 @@
+Veilig met AI wordt verspreid onder de GNU Affero General Public License, versie 3 of later (AGPL-3.0-or-later). De actuele applicatiecode, bouwinstructies en wijzigingen staan op https://github.com/stighellemans/veilig-met-ai. De JavaScript-, HTML- en CSS-bestanden van deze extensie zijn de uitvoerbare bronnen.
+
+LICENTIES.txt bevat de AGPL en kennisgevingen van derden. De bijgevoegde bronarchieven zijn ook beschikbaar zonder internetverbinding. Open een .tar.xz met tar -xf en een .tgz met tar -xzf.
+
+mupdf-bron.tar.xz bevat MuPDF 1.28.6, de meegeleverde afhankelijkheden, de WASM-bindings en de bron van pdf-lib 1.17.1. Zie platform/wasm/BUILDING.md en platform/wasm/tools/build.sh voor de MuPDF-build met Emscripten 4.0.8. engine/mupdf.wasm is de meegeleverde WebAssembly-binary. engine/worker.js bevat de lokale JavaScript-adapter en de PDF-verwerking.
+
+ocr-bron.tar.xz bevat de bron, revisies en bouwscripts van tesseract.js-core 7.0.0 (acffef2b66eb44a31df297e11d905f4b39001068), inclusief Tesseract, Leptonica en codecs. De lokale OCR gebruikt de LSTM-WASM zonder SIMD en de Nederlandse en Engelse modellen uit tessdata_fast. Zie ocr-source/VERSIONS.txt en de licenties in het archief. De bestanden engine/ocr*.b64 bevatten gzip-data in base64.
+
+libphonenumber-js-1.13.17.tgz bevat de telefoonbibliotheek, nummerplannen en licenties. engine/phone.js bevat de max-bundel. engine/zip.js bevat JSZip 3.10.1 met eigen licentievermeldingen.
+
+Upstream:
+https://github.com/ArtifexSoftware/mupdf/tree/1.28.6
+https://github.com/Hopding/pdf-lib/tree/v1.17.1
+https://github.com/naptha/tesseract.js-core
+https://github.com/tesseract-ocr/tessdata_fast
+https://github.com/catamphetamine/libphonenumber-js
+https://github.com/Stuk/jszip
