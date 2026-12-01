@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Veilig met AI",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Anonimiseer documenten en tekst lokaal vóór je ze deelt met AI. Open broncode: github.com/stighellemans/veilig-met-ai",
   "permissions": [
     "storage"

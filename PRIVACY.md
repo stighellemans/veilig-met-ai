@@ -1,6 +1,6 @@
 # Privacy bij Veilig met AI
 
-Dit document beschrijft versie 2.3.0 van de Chrome-extensie en de bijbehorende zelfstandige HTML.
+Dit document beschrijft versie 2.3.1 van de Chrome-extensie en de bijbehorende zelfstandige HTML.
 
 ## Tijdens het nakijken
 
@@ -22,4 +22,4 @@ Om de bewaarde lijst te verwijderen, open je de Namenlijst, maak je het veld lee
 
 **Feedback** opent je e-mailprogramma met het contactadres van de uitgever. Je bepaalt zelf wat je in het bericht opneemt. **Bouw verder voor je organisatie** opent de publieke GitHub-repository. Beide links versturen geen werkdocumenten of namenlijst.
 
-Vragen over privacy kun je sturen naar stighelemans@gmail.com. Gebruik bij een foutmelding een fictief voorbeeld. [Publieke broncode](https://github.com/stighellemans/veilig-met-ai)
+Vragen over privacy kun je sturen naar stighellemans@gmail.com. Gebruik bij een foutmelding een fictief voorbeeld. [Publieke broncode](https://github.com/stighellemans/veilig-met-ai)
